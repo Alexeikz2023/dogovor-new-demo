@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; font-src 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Демонстрационный интерфейс проверки договоров Республики Казахстан."
+  >
+  <title>Проверка договоров РК — демонстрация</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body data-palette="neutral">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#check" aria-label="Проверка договоров РК — на главную">
+        <span class="brand-mark" aria-hidden="true">Қ</span>
+        <span class="brand-copy">
+          <strong>Проверка договоров РК</strong>
+          <small>Демонстрационный сервис</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#check">Проверка</a>
+        <a href="#how">Как это работает</a>
+        <a href="#sample">Пример отчёта</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="palette-control" for="palette">
+          <span>Палитра</span>
+          <select id="palette" name="palette" aria-label="Выберите палитру сайта">
+            <option value="neutral" selected>Нейтральная</option>
+            <option value="blue">Синяя</option>
+            <option value="green">Зелёная</option>
+          </select>
+        </label>
+
+        <button
+          id="account-toggle"
+          class="account-button"
+          type="button"
+          aria-controls="account-panel"
+          aria-expanded="false"
+        >
+          Тестовый кабинет
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section
+    id="account-panel"
+    class="account-panel"
+    aria-labelledby="account-title"
+    hidden
+  >
+    <div class="account-panel-header">
+      <div>
+        <p class="eyebrow">Демонстрация</p>
+        <h2 id="account-title">Тестовый кабинет</h2>
+      </div>
+
+      <button
+        id="account-close"
+        class="icon-button"
+        type="button"
+        aria-label="Закрыть тестовый кабинет"
+      >
+        Закрыть
+      </button>
+    </div>
+
+    <div class="account-summary">
+      <article class="account-card">
+        <span>Тестовый email</span>
+        <strong>demo@contract-check.test</strong>
+      </article>
+
+      <article class="account-card">
+        <span>Тариф</span>
+        <strong>Демонстрационный</strong>
+      </article>
+
+      <article class="account-card">
+        <span>Бесплатные проверки</span>
+        <strong>3 до 31.12.2026 (демо)</strong>
+      </article>
+
+      <article class="account-card">
+        <span>Платные проверки</span>
+        <strong>2 до 31.12.2026 (демо)</strong>
+      </article>
+    </div>
+
+    <div class="account-security">
+      <div>
+        <h3>Пароль</h3>
+        <p>
+          Смена пароля показана только как часть интерфейса.
+          Сервис не собирает и не сохраняет данные.
+        </p>
+      </div>
+
+      <button id="demo-password" type="button">
+        Сменить пароль
+      </button>
+    <p id="password-note" role="status"></p>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <section id="check" class="hero-section" aria-labelledby="check-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Статическое демо</p>
+        <h1 id="check-title">Проверьте демонстрационный договор</h1>
+        <p class="hero-lead">
+          Интерфейс показывает пример автоматизированного отчёта.
+          Он не принимает пользовательские файлы.
+        </p>
+
+        <ul class="hero-points" aria-label="Особенности демонстрации">
+          <li>Только встроенный вымышленный договор</li>
+          <li>Без загрузки файлов и передачи данных</li>
+          <li>Без реальных юридических выводов</li>
+        </ul>
+      </div>
+
+      <aside class="hero-summary" aria-label="Сводка демонстрации">
+        <span class="demo-badge">Демонстрация</span>
+        <h2>Что будет показано</h2>
+
+        <dl>
+          <div>
+            <dt>Документ</dt>
+            <dd>Вымышленный договор</dd>
+          </div>
+          <div>
+            <dt>Анализ</dt>
+            <dd>Заранее заданный пример</dd>
+          </div>
+          <div>
+            <dt>Данные</dt>
+            <dd>Не собираются</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="check-workspace">
+        <div class="workspace-header">
+          <div>
+            <p class="eyebrow">Шаг 1</p>
+            <h2>Выберите встроенный пример</h2>
+          </div>
+          <span class="workspace-label">Пользовательские файлы отключены</span>
+        </div>
+
+        <div class="document-picker">
+          <div class="document-icon" aria-hidden="true">DOC</div>
+
+          <div class="document-details">
+            <span class="document-caption">Выбранный документ</span>
+            <strong>
+              <span id="filename">Договор не выбран</span>
+            </strong>
+            <small>
+              Доступен только встроенный демонстрационный договор.
+            </small>
+          </div>
+
+          <button id="choose-sample" class="secondary-button" type="button">
+            Выбрать демо-договор
+          </button>
+        </div>
+
+        <div class="notice warning" role="note" aria-labelledby="legal-warning-title">
+          <span class="notice-icon" aria-hidden="true">!</span>
+          <div>
+            <h3 id="legal-warning-title">Важное предупреждение</h3>
+            <p>
+              Внимание! Данный сервис предоставляет автоматизированный анализ
+              договоров с использованием искусственного интеллекта и
+              законодательства Республики Казахстан. Результаты проверки носят
+              рекомендательный и информационный характер, не являются
+              профессиональной юридической консультацией и не заменяют
+              консультацию квалифицированного юриста. Окончательное решение об
+              использовании рекомендаций пользователь принимает самостоятельно.
+            </p>
+          </div>
+        </div>
+
+        <fieldset class="tariff-selector">
+          <legend>Выберите демонстрационный сценарий</legend>
+
+          <label class="tariff-card">
+            <input
+              type="radio"
+              name="tariff"
+              value="free"
+              checked
+            >
+            <span class="tariff-copy">
+              <strong>Бесплатный</strong>
+              <small>Просмотр отчёта только на текущей странице</small>
+            </span>
+            <span class="tariff-price">0 ₸</span>
+          </label>
+
+          <label class="tariff-card">
+            <input
+              type="radio"
+              name="tariff"
+              value="paid"
+            >
+            <span class="tariff-copy">
+              <strong>Платный демо-сценарий</strong>
+              <small>Кнопки скачивания включатся после проверки</small>
+            </span>
+            <span class="tariff-price">Демо</span>
+          </label>
+        </fieldset>
+
+        <p class="download-hint">
+          Скачивание — платная демонстрационная функция.
+          Word создаётся в браузере; PDF сохраняется через диалог печати.
+        </p>
+
+        <label class="consent-control" for="consent">
+          <input id="consent" type="checkbox">
+          <span>
+            Я ознакомился и согласен с условиями использования сервиса, даю
+            согласие на сбор и обработку персональных данных, указанных в
+            прикреплённом документе, с использованием технологий искусственного
+            интеллекта, а также подтверждаю согласие на автоматизированный анализ
+            загружаемого документа
+          </span>
+        </label>
+
+        <div class="check-actions">
+          <button
+            id="run-check"
+            class="primary-button"
+            type="button"
+            disabled
+          >
+            Проверить
+          </button>
+
+          <p class="privacy-note">
+            В демо нет реального файла, отправки или хранения данных.
+          </p>
+        </div>
+
+        <div class="check-progress" aria-labelledby="progress-title">
+          <div class="progress-heading">
+            <h3 id="progress-title">Статус проверки</h3>
+            <p id="status" role="status" aria-live="polite">
+              Выберите демонстрационный договор и примите условия.
+            </p>
+          </div>
+
+          <progress id="demo-progress" aria-label="Проверка выполняется" hidden></progress>
+
+          <ol class="progress-steps">
+            <li data-step="document">
+              <span aria-hidden="true">1</span>
+              <strong>Выбор примера</strong>
+            </li>
+            <li data-step="consent">
+              <span aria-hidden="true">2</span>
+              <strong>Согласие</strong>
+            </li>
+            <li data-step="analysis">
+              <span aria-hidden="true">3</span>
+              <strong>Демо-анализ</strong>
+            </li>
+            <li data-step="report">
+              <span aria-hidden="true">4</span>
+              <strong>Отчёт</strong>
+            </li>
+          </ol>
+        </div>
+
+        <div id="result" class="result-area" hidden>
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Демонстрационный результат</p>
+              <h2>Отчёт по встроенному договору</h2>
+            </div>
+
+            <div class="download-actions" aria-label="Скачать отчёт">
+              <button
+                id="download-word"
+                type="button"
+                disabled
+                aria-disabled="true"
+              >
+                Скачать Word
+              </button>
+              <button
+                id="download-pdf"
+                type="button"
+                disabled
+                aria-disabled="true"
+              >
+                Сохранить PDF (печать)
+              </button>
+            </div>
+          </div>
+
+          <div class="notice danger" role="alert">
+            <span class="notice-icon" aria-hidden="true">!</span>
+            <p>
+              Внимание! Отчёт доступен только на текущей странице. При обновлении
+              страницы или переходе на другую страницу результаты проверки будут
+              удалены. Сохраните отчёт на своё устройство, чтобы не потерять
+              результаты.
+            </p>
+          </div>
+
+          <p class="report-disclaimer">
+            Это вымышленный пример интерфейса.
+            Он не содержит реального правового анализа.
+          </p>
+
+          <div
+            id="result-panel"
+            class="report-panel"
+            aria-label="Результаты проверки"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="content-section" aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="eyebrow">Как это работает</p>
+        <h2 id="how-title">Четыре понятных шага</h2>
+        <p>
+          Демо показывает путь без реальной загрузки и обработки.
+        </p>
+      </div>
+
+      <ol class="process-grid">
+        <li class="process-card">
+          <span class="step-number">01</span>
+          <h3>Выбор</h3>
+          <p>Пользователь выбирает встроенный вымышленный договор.</p>
+        </li>
+
+        <li class="process-card">
+          <span class="step-number">02</span>
+          <h3>Согласие</h3>
+          <p>Пользователь читает предупреждение и принимает условия.</p>
+        </li>
+
+        <li class="process-card">
+          <span class="step-number">03</span>
+          <h3>Демонстрация</h3>
+          <p>Интерфейс показывает заранее заданный ход проверки.</p>
+        </li>
+
+        <li class="process-card">
+          <span class="step-number">04</span>
+          <h3>Отчёт</h3>
+          <p>Результат открывается во вкладках текущей страницы.</p>
+        </li>
+      </ol>
+
+      <div class="process-note">
+        <strong>Без выдуманных процентов</strong>
+        <p>
+          Статус показывает этап процесса, а не точность анализа.
+        </p>
+      </div>
+    </section>
+
+    <section id="sample" class="content-section sample-section" aria-labelledby="sample-title">
+      <div class="section-heading">
+        <p class="eyebrow">Пример отчёта</p>
+        <h2 id="sample-title">Так выглядит демонстрационный результат</h2>
+        <p>
+          Все пункты вымышлены и не ссылаются на реальные нормы.
+        </p>
+      </div>
+
+      <div class="report-legend" aria-label="Обозначения отчёта">
+        <span class="legend-item legend-critical">
+          <i aria-hidden="true"></i>
+          Критические
+        </span>
+        <span class="legend-item legend-medium">
+          <i aria-hidden="true"></i>
+          Средние
+        </span>
+        <span class="legend-item legend-clear">
+          <i aria-hidden="true"></i>
+          Без замечаний
+        </span>
+        <span class="legend-item legend-unknown">
+          <i aria-hidden="true"></i>
+          Не распознаны
+        </span>
+      </div>
+
+      <div class="neutral-limit-note" role="note">
+        <strong>Ограничение вывода</strong>
+        <p>
+          Часть текста может не распознаться.
+          Такая пометка не является оценкой договора.
+        </p>
+      </div>
+
+      <div
+        id="example-panel"
+        class="report-panel"
+        aria-label="Демонстрационный пример отчёта"
+      ></div>
+
+      <noscript>
+        <p class="noscript-message">
+          Для показа вкладок примера нужен JavaScript.
+        </p>
+      </noscript>
+    </section>
+
+    <section id="faq" class="content-section faq-section" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <p class="eyebrow">Вопросы</p>
+        <h2 id="faq-title">Частые вопросы</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Можно загрузить свой договор?</summary>
+          <p>
+            Нет. Демо работает только со встроенным вымышленным договором.
+          </p>
+        </details>
+
+        <details>
+          <summary>Сервис хранит документы?</summary>
+          <p>
+            Нет. В этом демо нет загрузки, отправки и хранения файлов.
+          </p>
+        </details>
+
+        <details>
+          <summary>Отчёт является юридической консультацией?</summary>
+          <p>
+            Нет. Отчёт имеет только учебный и информационный вид.
+          </p>
+        </details>
+
+        <details>
+          <summary>Что означают цвета риска?</summary>
+          <p>
+            Красный показывает критические пункты.
+            Жёлтый показывает средние замечания.
+            Зелёный показывает номера пунктов без замечаний.
+            Серый показывает нераспознанные пункты и причины.
+          </p>
+        </details>
+
+        <details>
+          <summary>Меняются ли цвета риска с палитрой?</summary>
+          <p>
+            Нет. Переключатель меняет оформление сайта.
+            Цвета риска остаются прежними.
+          </p>
+        </details>
+
+        <details>
+          <summary>Можно скачать отчёт?</summary>
+          <p>
+            В бесплатном сценарии кнопки отключены.
+            В платном демо они включаются после проверки.
+            Word создаётся локально; PDF можно сохранить через печать браузера.
+          </p>
+        </details>
+
+        <details>
+          <summary>Что случится после обновления страницы?</summary>
+          <p>
+            Текущий отчёт исчезнет.
+            Демо не использует постоянное хранилище.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Проверка договоров РК</strong>
+        <p>Статический демонстрационный интерфейс.</p>
+      </div>
+
+      <nav aria-label="Навигация в подвале">
+        <a href="#check">Проверка</a>
+        <a href="#how">Процесс</a>
+        <a href="#sample">Пример отчёта</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <p class="footer-note">
+        Реальные файлы, платежи и юридические выводы не используются.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
